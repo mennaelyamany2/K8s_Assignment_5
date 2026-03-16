@@ -9,7 +9,7 @@ This README covers Labs on ConfigMaps and Secrets, including step-by-step explan
 **Goal:** Create a ConfigMap named `app-config` using the imperative method.
 
 **Command:**
-```bash
+
 kubectl create configmap app-config \
   --from-literal=APP_ENV=production \
   --from-literal=APP_PORT=8080 \
