@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fullapp-pod
+spec:
+  containers:
+    - name: busybox
+      image: busybox
+      command: ["sh", "-c", "echo ConfigMap ENV: $APP_ENV, $APP_COLOR, $APP_PORT && echo Secret DB_USER=$DB_USER && echo DB_NAME=$DB_NAME && sleep 3600"]
+      envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: db-secret
